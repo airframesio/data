@@ -45,6 +45,9 @@ def map_airports_to_json(rows)
       :ident => row['ident'],
       :municipality => row['municipality'],
       :icao_code => row['icao_code'] || row['local_code'] || row['ident'],
+      :iata_code => row['iata_code'],
+      :gps_code => row['gps_code'],
+      :scheduled_service => row['scheduled_service'] == 'yes',
       :country => country_name
     }.to_h
   end
